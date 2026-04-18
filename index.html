@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16a34a">
+
+  <title>Calculadora de Macros y Calorías 2025 — Gratis y Precisa</title>
+  <meta name="description" content="Calcula tu IMC, calorías diarias y macronutrientes en segundos. Fórmula Mifflin-St Jeor, la más precisa. 100% gratis, sin registro.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tudominio.com/">
+
+  <!-- Open Graph / redes sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calculadora de Macros y Calorías — Gratis">
+  <meta property="og:description" content="Calcula tu IMC, TDEE y macronutrientes con la fórmula Mifflin-St Jeor. Sin registro, sin publicidad invasiva.">
+  <meta property="og:url" content="https://tudominio.com/">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fuentes: Inter desde Google Fonts con preconnect para rendimiento -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Schema.org: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Macros y Calorías",
+    "description": "Calculadora gratuita de IMC, TDEE y macronutrientes con fórmula Mifflin-St Jeor.",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- Schema.org: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Qué es el TDEE y por qué importa?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El TDEE (Total Daily Energy Expenditure) es el total de calorías que gastas al día sumando tu metabolismo basal y tu actividad física. Conocerlo es la base para perder grasa, mantenerte o ganar músculo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo distribuyo mis macros para bajar de peso?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Para perder peso se recomienda un reparto aproximado de 35% proteína, 35% carbohidratos y 30% grasas, con un déficit calórico del 20% sobre tu TDEE."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿La fórmula Mifflin-St Jeor es la más precisa?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Estudios de la American Dietetic Association la validan como la más precisa para adultos sanos, con un margen de error menor que Harris-Benedict."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ADSENSE: Banner 728x90 - Arriba del wizard -->
+
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-header__title">Calculadora de Macros y Calorías</h1>
+      <p class="site-header__subtitle">Descubre tu IMC, calorías diarias y macronutrientes en 3 pasos</p>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+
+    <!-- ============================== WIZARD ============================== -->
+    <section class="wizard" aria-labelledby="wizard-title">
+      <h2 id="wizard-title" class="sr-only">Calculadora</h2>
+
+      <!-- Indicador de progreso -->
+      <ol class="progress" aria-label="Progreso del asistente">
+        <li class="progress__step progress__step--active" data-step="1">
+          <span class="progress__num">1</span>
+          <span class="progress__label">Tus datos</span>
+        </li>
+        <li class="progress__step" data-step="2">
+          <span class="progress__num">2</span>
+          <span class="progress__label">Calorías</span>
+        </li>
+        <li class="progress__step" data-step="3">
+          <span class="progress__num">3</span>
+          <span class="progress__label">Macros</span>
+        </li>
+      </ol>
+
+      <form id="macro-form" class="wizard__form" novalidate>
+
+        <!-- ============= PASO 1: IMC ============= -->
+        <fieldset class="step step--active" data-step="1" aria-labelledby="step1-title">
+          <legend id="step1-title" class="step__title">Paso 1 · Tus datos</legend>
+          <p class="step__intro">Ingresa tus datos para calcular tu Índice de Masa Corporal (IMC).</p>
+
+          <!-- Peso -->
+          <div class="field">
+            <label for="weight" class="field__label">Peso</label>
+            <div class="field__row">
+              <input
+                type="number"
+                id="weight"
+                name="weight"
+                class="field__input"
+                inputmode="decimal"
+                min="20" max="400" step="0.1"
+                placeholder="70"
+                required
+                aria-describedby="weight-error">
+              <div class="toggle" role="group" aria-label="Unidad de peso">
+                <button type="button" class="toggle__btn toggle__btn--active" data-unit="kg" data-target="weight-unit">kg</button>
+                <button type="button" class="toggle__btn" data-unit="lb" data-target="weight-unit">lb</button>
+              </div>
+            </div>
+            <p id="weight-error" class="field__error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Altura -->
+          <div class="field">
+            <label for="height-cm" class="field__label" data-label-for="height">Altura</label>
+            <div class="field__row">
+              <div class="field__row__inputs" data-height-wrap="cm">
+                <input
+                  type="number"
+                  id="height-cm"
+                  name="height-cm"
+                  class="field__input"
+                  inputmode="decimal"
+                  min="100" max="250" step="0.1"
+                  placeholder="175"
+                  required
+                  aria-describedby="height-error">
+              </div>
+              <!-- Alt en ft/in: oculto por defecto -->
+              <div class="field__row__inputs field__row--hidden" data-height-wrap="ft" aria-hidden="true">
+                <input
+                  type="number"
+                  id="height-ft"
+                  class="field__input field__input--small"
+                  inputmode="numeric"
+                  min="3" max="8" step="1"
+                  placeholder="5"
+                  aria-label="Altura en pies">
+                <span class="field__suffix">ft</span>
+                <input
+                  type="number"
+                  id="height-in"
+                  class="field__input field__input--small"
+                  inputmode="numeric"
+                  min="0" max="11" step="1"
+                  placeholder="9"
+                  aria-label="Altura en pulgadas">
+                <span class="field__suffix">in</span>
+              </div>
+              <div class="toggle" role="group" aria-label="Unidad de altura">
+                <button type="button" class="toggle__btn toggle__btn--active" data-unit="cm" data-target="height-unit">cm</button>
+                <button type="button" class="toggle__btn" data-unit="ft" data-target="height-unit">ft/in</button>
+              </div>
+            </div>
+            <p id="height-error" class="field__error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Edad -->
+          <div class="field">
+            <label for="age" class="field__label">Edad</label>
+            <input
+              type="number"
+              id="age"
+              name="age"
+              class="field__input"
+              inputmode="numeric"
+              min="15" max="100" step="1"
+              placeholder="30"
+              required
+              aria-describedby="age-error">
+            <p id="age-error" class="field__error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Sexo -->
+          <div class="field">
+            <span class="field__label" id="sex-label">Sexo</span>
+            <div class="radio-group" role="radiogroup" aria-labelledby="sex-label">
+              <label class="radio-card">
+                <input type="radio" name="sex" value="male" required>
+                <span class="radio-card__content">
+                  <span class="radio-card__icon" aria-hidden="true">♂</span>
+                  <span class="radio-card__text">Hombre</span>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="sex" value="female" required>
+                <span class="radio-card__content">
+                  <span class="radio-card__icon" aria-hidden="true">♀</span>
+                  <span class="radio-card__text">Mujer</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Resultado parcial del paso 1: IMC -->
+          <div class="result-card" id="bmi-result" hidden>
+            <h3 class="result-card__title">Tu IMC</h3>
+            <div class="bmi-display">
+              <span class="bmi-display__value" id="bmi-value">0.0</span>
+              <span class="bmi-display__category" id="bmi-category">—</span>
+            </div>
+            <div class="bmi-gauge" aria-hidden="true">
+              <div class="bmi-gauge__track">
+                <span class="bmi-gauge__segment bmi-gauge__segment--under"></span>
+                <span class="bmi-gauge__segment bmi-gauge__segment--normal"></span>
+                <span class="bmi-gauge__segment bmi-gauge__segment--over"></span>
+                <span class="bmi-gauge__segment bmi-gauge__segment--obese1"></span>
+                <span class="bmi-gauge__segment bmi-gauge__segment--obese2"></span>
+                <span class="bmi-gauge__segment bmi-gauge__segment--obese3"></span>
+              </div>
+              <span class="bmi-gauge__pointer" id="bmi-pointer"></span>
+            </div>
+            <p class="bmi-ideal">
+              Peso ideal: <strong id="ideal-weight">—</strong>
+            </p>
+          </div>
+        </fieldset>
+
+        <!-- ============= PASO 2: TDEE ============= -->
+        <fieldset class="step" data-step="2" aria-labelledby="step2-title" hidden>
+          <legend id="step2-title" class="step__title">Paso 2 · Calorías diarias</legend>
+          <p class="step__intro">Cuéntanos qué tan activo eres y cuál es tu objetivo.</p>
+
+          <div class="field">
+            <label for="activity" class="field__label">Nivel de actividad</label>
+            <select id="activity" name="activity" class="field__select" required>
+              <option value="">Selecciona…</option>
+              <option value="1.2">Sedentario (poco o nada de ejercicio)</option>
+              <option value="1.375">Ligeramente activo (1-3 días/semana)</option>
+              <option value="1.55">Moderadamente activo (3-5 días/semana)</option>
+              <option value="1.725">Muy activo (6-7 días/semana)</option>
+              <option value="1.9">Extremadamente activo (atleta, trabajo físico)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span class="field__label" id="goal-label">Tu objetivo</span>
+            <div class="radio-group radio-group--stack" role="radiogroup" aria-labelledby="goal-label">
+              <label class="radio-card radio-card--wide">
+                <input type="radio" name="goal" value="lose-fast" required>
+                <span class="radio-card__content">
+                  <span class="radio-card__text"><strong>Perder peso rápido</strong><br><small>Déficit 30%</small></span>
+                </span>
+              </label>
+              <label class="radio-card radio-card--wide">
+                <input type="radio" name="goal" value="lose">
+                <span class="radio-card__content">
+                  <span class="radio-card__text"><strong>Perder peso</strong><br><small>Déficit 20% (recomendado)</small></span>
+                </span>
+              </label>
+              <label class="radio-card radio-card--wide">
+                <input type="radio" name="goal" value="maintain">
+                <span class="radio-card__content">
+                  <span class="radio-card__text"><strong>Mantener</strong><br><small>Mantenimiento calórico</small></span>
+                </span>
+              </label>
+              <label class="radio-card radio-card--wide">
+                <input type="radio" name="goal" value="gain-muscle">
+                <span class="radio-card__content">
+                  <span class="radio-card__text"><strong>Ganar músculo</strong><br><small>Superávit 10%</small></span>
+                </span>
+              </label>
+              <label class="radio-card radio-card--wide">
+                <input type="radio" name="goal" value="gain-mass">
+                <span class="radio-card__content">
+                  <span class="radio-card__text"><strong>Ganar masa</strong><br><small>Superávit 20%</small></span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="result-card" id="tdee-result" hidden>
+            <div class="stats">
+              <div class="stats__item">
+                <span class="stats__label">TMB</span>
+                <span class="stats__value" id="bmr-value">0</span>
+                <span class="stats__unit">kcal</span>
+              </div>
+              <div class="stats__item">
+                <span class="stats__label">TDEE</span>
+                <span class="stats__value" id="tdee-value">0</span>
+                <span class="stats__unit">kcal</span>
+              </div>
+              <div class="stats__item stats__item--highlight">
+                <span class="stats__label">Calorías objetivo</span>
+                <span class="stats__value" id="target-value">0</span>
+                <span class="stats__unit">kcal/día</span>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ============= PASO 3: MACROS ============= -->
+        <fieldset class="step" data-step="3" aria-labelledby="step3-title" hidden>
+          <legend id="step3-title" class="step__title">Paso 3 · Tus macronutrientes</legend>
+          <p class="step__intro">Este es tu reparto diario ideal para alcanzar tu objetivo.</p>
+
+          <!-- ADSENSE: Banner 300x250 - Entre pasos -->
+
+          <div class="macro-result">
+            <div class="macro-chart">
+              <canvas id="macro-donut" width="200" height="200" aria-label="Gráfico de distribución de macronutrientes"></canvas>
+              <div class="macro-chart__center">
+                <span class="macro-chart__kcal" id="donut-kcal">0</span>
+                <span class="macro-chart__unit">kcal</span>
+              </div>
+            </div>
+
+            <ul class="macro-legend" aria-label="Leyenda de macronutrientes">
+              <li class="macro-legend__item">
+                <span class="macro-legend__dot" style="background:var(--color-protein)"></span>
+                <span class="macro-legend__name">Proteína</span>
+                <span class="macro-legend__value"><strong id="protein-g">0</strong> g</span>
+                <span class="macro-legend__pct" id="protein-pct">0%</span>
+              </li>
+              <li class="macro-legend__item">
+                <span class="macro-legend__dot" style="background:var(--color-carbs)"></span>
+                <span class="macro-legend__name">Carbohidratos</span>
+                <span class="macro-legend__value"><strong id="carbs-g">0</strong> g</span>
+                <span class="macro-legend__pct" id="carbs-pct">0%</span>
+              </li>
+              <li class="macro-legend__item">
+                <span class="macro-legend__dot" style="background:var(--color-fat)"></span>
+                <span class="macro-legend__name">Grasas</span>
+                <span class="macro-legend__value"><strong id="fat-g">0</strong> g</span>
+                <span class="macro-legend__pct" id="fat-pct">0%</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="equivalences" aria-labelledby="equiv-title">
+            <h3 id="equiv-title" class="equivalences__title">Equivalencias aproximadas</h3>
+            <ul class="equivalences__list">
+              <li>🍗 ≈ <strong id="equiv-chicken">0</strong> pechugas de pollo (30 g proteína c/u)</li>
+              <li>🍚 ≈ <strong id="equiv-rice">0</strong> tazas de arroz cocido (45 g carbs c/u)</li>
+              <li>🥄 ≈ <strong id="equiv-oil">0</strong> cucharadas de aceite (14 g grasa c/u)</li>
+            </ul>
+          </div>
+
+          <!-- Sección de afiliados -->
+          <section class="affiliates" aria-labelledby="affiliates-title">
+            <h3 id="affiliates-title" class="affiliates__title">Herramientas recomendadas</h3>
+            <ul class="affiliates__list">
+              <li class="affiliates__item">
+                <!-- AFILIADO: iHerb -->
+                <span class="affiliates__name">iHerb</span>
+                <span class="affiliates__desc">Proteína en polvo y suplementos</span>
+              </li>
+              <li class="affiliates__item">
+                <!-- AFILIADO: MyFitnessPal (Impact) -->
+                <span class="affiliates__name">MyFitnessPal Premium</span>
+                <span class="affiliates__desc">Seguimiento de macros diario</span>
+              </li>
+              <li class="affiliates__item">
+                <!-- AFILIADO: Amazon -->
+                <span class="affiliates__name">Libros de nutrición</span>
+                <span class="affiliates__desc">Recomendados en Amazon</span>
+              </li>
+            </ul>
+          </section>
+
+          <button type="button" class="btn btn--ghost btn--block" id="btn-restart">Empezar de nuevo</button>
+        </fieldset>
+
+        <!-- Navegación del wizard (sticky en móvil) -->
+        <nav class="wizard__nav" aria-label="Navegación del asistente">
+          <button type="button" class="btn btn--secondary" id="btn-prev" disabled>← Anterior</button>
+          <button type="button" class="btn btn--primary" id="btn-next">Siguiente →</button>
+        </nav>
+
+      </form>
+    </section>
+
+    <!-- ADSENSE: Banner 320x50 - Mobile bottom (opcional) -->
+
+    <!-- ============================== SEO CONTENT ============================== -->
+    <article class="seo-article">
+      <h2 id="que-es-tdee">¿Qué es el TDEE y por qué importa?</h2>
+      <p>El TDEE (<em>Total Daily Energy Expenditure</em>, gasto energético total diario) es la suma de todas las calorías que tu cuerpo quema en 24 horas. Incluye tu metabolismo basal —la energía que consumes en reposo para mantener funciones vitales como respirar, bombear sangre o regenerar células— más el gasto añadido por la actividad física, la digestión y la termogénesis.</p>
+      <p>Conocer tu TDEE es el punto de partida de cualquier plan nutricional serio. Si comes por encima de esa cifra, ganarás peso; si comes por debajo, perderás; si la igualas, te mantendrás. Sin ese número, cualquier dieta es un disparo a ciegas.</p>
+
+      <h2 id="macros-perder-peso">¿Cómo distribuyo mis macros para bajar de peso?</h2>
+      <p>Para perder peso de forma sostenible se recomienda un reparto de <strong>35% proteína, 35% carbohidratos y 30% grasa</strong>, aplicado sobre un déficit calórico del 15-25% respecto a tu TDEE. La proteína alta preserva la masa muscular durante el déficit, aumenta la saciedad y tiene el mayor efecto térmico (quemas calorías solo digiriéndola).</p>
+      <p>Las grasas no deben bajar del 20-25% del total porque son esenciales para la síntesis hormonal, especialmente de testosterona y estrógenos. Los carbohidratos aportan energía para tus entrenamientos y el funcionamiento cerebral.</p>
+
+      <h2 id="peso-vs-grasa">Diferencia entre bajar de peso y bajar de grasa</h2>
+      <p>Bajar de peso implica perder cualquier cosa: grasa, músculo, agua o glucógeno. Bajar de grasa significa perder específicamente tejido adiposo manteniendo la masa muscular. La balanza no distingue; por eso dos personas con el mismo peso pueden verse radicalmente diferentes.</p>
+      <p>Para priorizar la pérdida de grasa necesitas tres cosas: déficit calórico moderado (no extremo), proteína alta (1.6-2.2 g por kg de peso corporal) y entrenamiento de fuerza. Sin ese estímulo mecánico, el cuerpo desarma músculo porque lo considera "tejido caro" de mantener.</p>
+
+      <h2 id="faq">Preguntas frecuentes</h2>
+      <details class="faq">
+        <summary>¿La fórmula Mifflin-St Jeor es la más precisa?</summary>
+        <p>Sí. Estudios de la American Dietetic Association la validan como la más precisa para adultos sanos, con un margen de error menor que Harris-Benedict o Katch-McArdle (esta última requiere conocer tu % de grasa corporal real).</p>
+      </details>
+      <details class="faq">
+        <summary>¿Puedo usar la calculadora si tengo más de 65 años?</summary>
+        <p>La fórmula funciona bien hasta aproximadamente los 70 años. Para personas mayores, el factor de actividad suele sobreestimarse; considera restar un 5-10% al TDEE resultante.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Debo recalcular mis macros cada cuánto tiempo?</summary>
+        <p>Cada 4-6 semanas, o cada vez que pierdas o ganes 3-4 kg. Tu metabolismo se adapta a tu nuevo peso y necesita ajustes periódicos.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Es mejor calcular calorías o macros?</summary>
+        <p>Ambos. Las calorías determinan si subes, bajas o te mantienes. Los macros determinan la <strong>calidad</strong> de ese cambio: si pierdes grasa o músculo, si rindes bien o te sientes cansado.</p>
+      </details>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 · Calculadora gratuita de macros. Los resultados son orientativos y no sustituyen consejo médico profesional.</p>
+    </div>
+  </footer>
+
+  <script src="calculator.js" defer></script>
+  <script src="chart.js" defer></script>
+</body>
+</html>
